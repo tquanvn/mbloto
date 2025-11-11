@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: mb-lotto-stats
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 2 -b 0.0.0.0:$PORT wsgi:app
+    envVars:
+      - key: ADMIN_TOKEN
+        generateValue: true
+      # Tuỳ chọn: khi có Postgres, đặt DATABASE_URL ở đây (Render sẽ cấp nếu bạn add Postgres addon)
